@@ -739,6 +739,153 @@
 
     <!-- ⬆️ FIN DU BLOC ACTIVE DIRECTORY ⬆️ -->
 
+    <!-- ========== PROJET 4 : CARTOGRAPHIE SCANOPY ========== -->
+<article class="group relative overflow-visible rounded-2xl border border-slate-700 bg-slate-950/80
+                transition-colors duration-300 hover:border-emerald-400/70">
+
+  <!-- Carte compacte -->
+  <div class="transition-transform duration-300 group-hover:-translate-y-1">
+    <div class="relative overflow-hidden rounded-t-2xl">
+      <img src="scanopy-topologie-finale-schema.png"
+           alt="Cartographie réseau réalisée avec Scanopy"
+           class="w-full h-48 object-contain bg-white">
+      <div class="absolute inset-0 bg-gradient-to-tr from-emerald-300/20 to-transparent"></div>
+    </div>
+
+    <div class="p-5 space-y-3">
+      <h3 class="text-lg font-semibold text-emerald-300">
+        Cartographie réseau – Scanopy
+      </h3>
+
+      <p class="text-sm text-slate-300">
+        Installation et configuration de Scanopy afin de découvrir
+        les équipements et représenter une infrastructure réseau.
+      </p>
+
+      <div class="flex flex-wrap gap-2 text-[0.7rem] text-emerald-300">
+        <span>Ubuntu</span>
+        <span>Docker</span>
+        <span>VirtualBox</span>
+        <span>Réseaux IP</span>
+      </div>
+
+      <p class="text-[0.7rem] text-slate-500">
+        Survoler pour voir le détail.
+      </p>
+    </div>
+  </div>
+
+  <!-- Panneau détaillé -->
+  <div class="pointer-events-none group-hover:pointer-events-auto
+              fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+              w-[40rem] max-w-[95vw] max-h-[80vh]
+              rounded-2xl bg-slate-950/95 backdrop-blur-xl
+              border border-emerald-400/70
+              shadow-[0_0_60px_rgba(34,242,184,0.45)]
+              opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100
+              transition-all duration-300 ease-out z-[100]">
+
+    <div class="p-6 space-y-5 text-[0.85rem] text-slate-200
+                max-h-[80vh] overflow-y-auto">
+
+      <h4 class="font-semibold text-emerald-300 text-lg">
+        Projet de cartographie réseau avec Scanopy
+      </h4>
+
+      <p class="text-slate-300">
+        Réalisé en juin 2026 pendant mon stage chez Provence Métropole
+        Logement, ce projet avait pour objectif de découvrir les équipements
+        d'un réseau et de visualiser leur organisation à l'aide de Scanopy.
+      </p>
+
+      <p class="text-sm text-emerald-300 font-semibold">
+        1. Installation et configuration
+      </p>
+
+      <p>
+        Installation d'Ubuntu, de Docker et de Docker Compose,
+        puis récupération et lancement des conteneurs Scanopy.
+        L'interface de l'outil est ensuite accessible depuis un navigateur.
+      </p>
+
+      <p class="text-sm text-emerald-300 font-semibold">
+        2. Mise en place de l'environnement réseau
+      </p>
+
+      <p>
+        Configuration de machines Windows et Ubuntu avec des adresses IP
+        statiques. Mise en place de deux sous-réseaux :
+        192.168.10.0/24 et 192.168.11.0/24.
+        Une machine virtuelle Ubuntu est configurée comme routeur
+        pour permettre la communication entre les deux réseaux.
+      </p>
+
+      <p class="text-sm text-emerald-300 font-semibold">
+        3. Scan et cartographie
+      </p>
+
+      <p>
+        Lancement des scans avec Scanopy afin de détecter les équipements
+        et de représenter leur organisation. Des tests Ping permettent
+        de vérifier la connectivité entre les machines.
+      </p>
+
+      <div class="rounded-lg overflow-hidden border border-slate-700">
+        <img src="scanopy-cartographie-schema.png"
+             alt="Première cartographie du réseau"
+             class="w-full object-contain bg-white">
+      </div>
+
+      <p class="text-xs text-slate-400">
+        Première cartographie générée avec Scanopy.
+      </p>
+
+      <hr class="border-slate-700/70">
+
+      <p class="text-sm text-emerald-300 font-semibold">
+        4. Résultat obtenu
+      </p>
+
+      <p>
+        La cartographie finale permet de visualiser les deux sous-réseaux,
+        les équipements détectés, la passerelle et les composants Docker.
+        Le test démontre la découverte d'équipements situés derrière
+        un routeur.
+      </p>
+
+      <div class="rounded-lg overflow-hidden border border-slate-700">
+        <img src="scanopy-topologie-finale-schema.png"
+             alt="Topologie finale avec deux sous-réseaux"
+             class="w-full object-contain bg-white">
+      </div>
+
+      <p class="text-xs text-slate-400">
+        Résultat final : représentation des deux sous-réseaux.
+      </p>
+
+      <hr class="border-slate-700/70">
+
+      <p class="text-sm text-emerald-300 font-semibold">
+        Compétences développées
+      </p>
+
+      <ul class="list-disc list-inside space-y-1 text-slate-300">
+        <li>Installation et utilisation d'un outil de cartographie réseau.</li>
+        <li>Configuration d'adresses IP et de sous-réseaux.</li>
+        <li>Configuration du routage sous Linux.</li>
+        <li>Utilisation de Docker et Docker Compose.</li>
+        <li>Diagnostic et vérification de la connectivité réseau.</li>
+      </ul>
+
+      <a href="Scanopy.pdf" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 text-emerald-300 underline">
+        Consulter la documentation complète du projet
+      </a>
+
+    </div>
+  </div>
+</article>
+
   </div>
 </section>
 
