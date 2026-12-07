@@ -1061,10 +1061,10 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 revealElements.forEach(el => revealObserver.observe(el));
 
-
 /* ===============================
    ACTIVE NAVIGATION (highlight)
 ================================ */
+
 const navItems = document.querySelectorAll("nav a.nav-link");
 
 const navTargets = [...navItems]
@@ -1075,26 +1075,48 @@ const navTargets = [...navItems]
   }))
   .filter(item => item.target);
 
+let activeNavLocked = false;
+
 function updateActiveNav() {
+  if (activeNavLocked) return;
+
   const marker = window.innerHeight * 0.4;
-  let current = null;
+  let current = navTargets[0];
 
   navTargets.forEach(item => {
-    const rect = item.target.getBoundingClientRect();
-
-    if (rect.top <= marker && rect.bottom > marker) {
+    if (item.target.getBoundingClientRect().top <= marker) {
       current = item;
     }
   });
 
-  if (current) {
-    navItems.forEach(link => link.classList.remove("active"));
-    current.link.classList.add("active");
+  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 5) {
+    current = navTargets[navTargets.length - 1];
   }
+
+  navItems.forEach(link => {
+    link.classList.toggle("nav-active", current && link === current.link);
+  });
 }
+
+// Conserve la barre bleue sous le lien cliqué
+navTargets.forEach(item => {
+  item.link.addEventListener("click", () => {
+    activeNavLocked = true;
+
+    navItems.forEach(link => link.classList.remove("nav-active"));
+    item.link.classList.add("nav-active");
+  });
+});
+
+// Réactive le suivi automatique après le défilement
+window.addEventListener("scrollend", () => {
+  activeNavLocked = false;
+  updateActiveNav();
+});
 
 window.addEventListener("scroll", updateActiveNav);
 window.addEventListener("load", updateActiveNav);
+updateActiveNav();
 
 /* ===============================
    GLOW ON HOVER (cards / blocs)
