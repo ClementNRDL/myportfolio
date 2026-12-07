@@ -1024,6 +1024,244 @@
 
 </section>
 
+  <style>
+  /* Niveaux */
+  .lvl {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid;
+  }
+  .lvl-1 { color: #fcd34d; border-color: rgba(252, 211, 77, 0.6); background: rgba(252, 211, 77, 0.08); }
+  .lvl-2 { color: #7dd3fc; border-color: rgba(125, 211, 252, 0.6); background: rgba(125, 211, 252, 0.08); }
+  .lvl-3 { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.6); background: rgba(110, 231, 183, 0.08); }
+  .lvl-4 { color: #f0abfc; border-color: rgba(240, 171, 252, 0.6); background: rgba(240, 171, 252, 0.08); }
+
+  /* Tableau */
+  .skills-table { width: 100%; border-collapse: collapse; }
+  .skills-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    background: rgba(15, 23, 42, 0.9);
+  }
+  .skills-table td {
+    padding: 0.8rem 1rem;
+    vertical-align: top;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    border-top: 1px solid rgba(51, 65, 85, 0.7);
+  }
+  .skills-table td:first-child { color: #f8fafc; font-weight: 600; }
+  .skills-table tbody tr:hover { background: rgba(34, 242, 184, 0.05); }
+
+  /* Mobile : chaque ligne devient une fiche */
+  @media (max-width: 767px) {
+    .skills-table thead { display: none; }
+    .skills-table tr { display: block; padding: 0.9rem 0.25rem; border-top: 1px solid rgba(51, 65, 85, 0.7); }
+    .skills-table td { display: block; border: 0; padding: 0.2rem 0.5rem; }
+    .skills-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+    .skills-table td:first-child::before { display: none; }
+  }
+</style>
+
+<!-- COMPÉTENCES -->
+<section id="competences" class="mb-16 reveal">
+  <div class="flex items-center justify-between gap-4 mb-6">
+    <h2 class="title-anim text-2xl sm:text-3xl font-semibold text-emerald-300">
+      Compétences
+    </h2>
+  </div>
+
+  <div class="panel-deep px-5 sm:px-7 py-6 space-y-6">
+
+    <p class="text-sm sm:text-base text-slate-300 max-w-3xl">
+      Chaque niveau est justifié par une réalisation concrète de ma formation ou de mon stage.
+      Je n’indique que les compétences que j’ai réellement mises en œuvre.
+    </p>
+
+    <!-- Repères de niveau -->
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+      <div class="panel-soft px-4 py-3 space-y-1">
+        <span class="lvl lvl-1">Débutant</span>
+        <p class="text-slate-400">Je connais les bases, mais j’ai besoin d’aide pour les mettre en œuvre.</p>
+      </div>
+      <div class="panel-soft px-4 py-3 space-y-1">
+        <span class="lvl lvl-2">Intermédiaire</span>
+        <p class="text-slate-400">Je réalise les tâches courantes en autonomie et sais chercher une solution.</p>
+      </div>
+      <div class="panel-soft px-4 py-3 space-y-1">
+        <span class="lvl lvl-3">Bon</span>
+        <p class="text-slate-400">Je maîtrise les principales fonctionnalités et peux mener un projet simple.</p>
+      </div>
+      <div class="panel-soft px-4 py-3 space-y-1">
+        <span class="lvl lvl-4">Avancé</span>
+        <p class="text-slate-400">Je conçois, sécurise et dépanne des solutions complexes.</p>
+      </div>
+    </div>
+
+    <!-- Tableau des compétences -->
+    <div class="rounded-2xl border border-slate-700/80 overflow-hidden">
+      <table class="skills-table">
+        <thead>
+          <tr>
+            <th>Compétence</th>
+            <th>Domaine</th>
+            <th>Niveau</th>
+            <th>Exemple concret</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td>Windows Server : AD DS et DNS</td>
+            <td data-label="Domaine">Administration des systèmes</td>
+            <td data-label="Niveau"><span class="lvl lvl-2">Intermédiaire</span></td>
+            <td data-label="Exemple concret">Projet Active Directory : installation des rôles AD DS et DNS depuis le Gestionnaire de serveur et création du domaine.</td>
+          </tr>
+
+          <tr>
+            <td>Gestion des comptes, groupes et droits</td>
+            <td data-label="Domaine">Services d’infrastructure</td>
+            <td data-label="Niveau"><span class="lvl lvl-2">Intermédiaire</span></td>
+            <td data-label="Exemple concret">Création d’unités d’organisation par service (RH, IT, Commerce), avec un utilisateur et un groupe chacun. Les groupes servent à attribuer les droits sur les dossiers partagés.</td>
+          </tr>
+
+          <tr>
+            <td>Stratégies de groupe (GPO) et durcissement</td>
+            <td data-label="Domaine">Cybersécurité</td>
+            <td data-label="Niveau"><span class="lvl lvl-2">Intermédiaire</span></td>
+            <td data-label="Exemple concret">GPO appliquées au domaine : mot de passe de 12 caractères minimum et 90 jours de durée de vie, verrouillage après 5 tentatives, session verrouillée après 10 minutes, panneau de configuration bloqué.</td>
+          </tr>
+
+          <tr>
+            <td>Adressage IP et sous-réseaux</td>
+            <td data-label="Domaine">Réseaux</td>
+            <td data-label="Niveau"><span class="lvl lvl-2">Intermédiaire</span></td>
+            <td data-label="Exemple concret">Projet Scanopy : adresses IP statiques sur des machines Windows et Ubuntu, avec deux sous-réseaux 192.168.10.0/24 et 192.168.11.0/24.</td>
+          </tr>
+
+          <tr>
+            <td>Routage sous Linux</td>
+            <td data-label="Domaine">Réseaux</td>
+            <td data-label="Niveau"><span class="lvl lvl-1">Débutant</span></td>
+            <td data-label="Exemple concret">Configuration d’une machine virtuelle Ubuntu en routeur pour faire communiquer les deux sous-réseaux du projet Scanopy.</td>
+          </tr>
+
+          <tr>
+            <td>Linux et ligne de commande</td>
+            <td data-label="Domaine">Administration des systèmes</td>
+            <td data-label="Niveau"><span class="lvl lvl-2">Intermédiaire</span></td>
+            <td data-label="Exemple concret">Installation d’Ubuntu, de Docker et de Docker Compose en ligne de commande lors de mon stage.</td>
+          </tr>
+
+          <tr>
+            <td>Virtualisation (VirtualBox)</td>
+            <td data-label="Domaine">Virtualisation</td>
+            <td data-label="Niveau"><span class="lvl lvl-2">Intermédiaire</span></td>
+            <td data-label="Exemple concret">Création et configuration de machines virtuelles Windows et Ubuntu pour reproduire un réseau à deux sous-réseaux.</td>
+          </tr>
+
+          <tr>
+            <td>Conteneurs (Docker, Docker Compose)</td>
+            <td data-label="Domaine">Virtualisation</td>
+            <td data-label="Niveau"><span class="lvl lvl-1">Débutant</span></td>
+            <td data-label="Exemple concret">Récupération et lancement des conteneurs Scanopy avec Docker Compose.</td>
+          </tr>
+
+          <tr>
+            <td>Cartographie et diagnostic réseau</td>
+            <td data-label="Domaine">Supervision et diagnostic</td>
+            <td data-label="Niveau"><span class="lvl lvl-2">Intermédiaire</span></td>
+            <td data-label="Exemple concret">Scans avec Scanopy pour détecter les équipements derrière un routeur, puis tests ping pour vérifier la connectivité.</td>
+          </tr>
+
+          <tr>
+            <td>Support utilisateurs et ticketing</td>
+            <td data-label="Domaine">Support et maintenance</td>
+            <td data-label="Niveau"><span class="lvl lvl-2">Intermédiaire</span></td>
+            <td data-label="Exemple concret">Stage chez Provence Métropole Logement : prise en charge de tickets d’assistance, diagnostic et réparation de postes.</td>
+          </tr>
+
+          <tr>
+            <td>Sécurité des terminaux</td>
+            <td data-label="Domaine">Cybersécurité</td>
+            <td data-label="Niveau"><span class="lvl lvl-1">Débutant</span></td>
+            <td data-label="Exemple concret">Formation suivie avec Cisco Networking Academy, certificat disponible dans la rubrique Certifications.</td>
+          </tr>
+
+          <tr>
+            <td>Bases de données (MySQL)</td>
+            <td data-label="Domaine">Bases de données</td>
+            <td data-label="Niveau"><span class="lvl lvl-1">Débutant</span></td>
+            <td data-label="Exemple concret">Projet Expobox : consultation des tables de la base WordPress avec phpMyAdmin.</td>
+          </tr>
+
+          <tr>
+            <td>HTML, CSS et JavaScript</td>
+            <td data-label="Domaine">Développement web</td>
+            <td data-label="Niveau"><span class="lvl lvl-2">Intermédiaire</span></td>
+            <td data-label="Exemple concret">Développement complet de ce portfolio avec Tailwind CSS et du JavaScript pour la navigation et les animations.</td>
+          </tr>
+
+          <tr>
+            <td>Git, GitHub et déploiement</td>
+            <td data-label="Domaine">Gestion de versions</td>
+            <td data-label="Niveau"><span class="lvl lvl-2">Intermédiaire</span></td>
+            <td data-label="Exemple concret">Dépôt GitHub du portfolio relié à Netlify : chaque modification poussée redéploie le site automatiquement.</td>
+          </tr>
+
+          <tr>
+            <td>Documentation technique</td>
+            <td data-label="Domaine">Communication</td>
+            <td data-label="Niveau"><span class="lvl lvl-2">Intermédiaire</span></td>
+            <td data-label="Exemple concret">Rédaction de la documentation complète du projet Scanopy, avec schémas et captures (document PDF).</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Outils et soft skills -->
+    <div class="grid sm:grid-cols-2 gap-4 text-sm">
+      <div class="panel-soft px-4 py-3">
+        <h4 class="text-xs uppercase tracking-[0.2em] text-slate-400 mb-2">Outils</h4>
+        <ul class="space-y-1 text-slate-200 text-[0.9rem]">
+          <li>• VS Code</li>
+          <li>• Git / GitHub</li>
+          <li>• VirtualBox</li>
+          <li>• Suite Office</li>
+          <li>• Wampserver</li>
+          <li>• WordPress</li>
+        </ul>
+      </div>
+      <div class="panel-soft px-4 py-3">
+        <h4 class="text-xs uppercase tracking-[0.2em] text-slate-400 mb-2">Soft skills</h4>
+        <ul class="space-y-1 text-slate-200 text-[0.9rem]">
+          <li>• Rigueur et organisation</li>
+          <li>• Travail en équipe</li>
+          <li>• Autonomie</li>
+          <li>• Curiosité</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
 
 <!-- CONTACT -->
